@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для любимой мамы 💐</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;padding:20px}
+.card{display:none;background:#fff;padding:35px 25px;border-radius:24px;box-shadow:0 15px 35px rgba(217,119,87,.25);max-width:460px;width:100%;text-align:center;animation:fadeIn .4s ease forwards;position:relative;z-index:10}
+.card.active{display:block}
+.note-card{cursor:pointer;animation:float 3s ease-in-out infinite}
+.note-card:active{transform:scale(.96)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.icon-big{font-size:60px;margin-bottom:15px;display:block}
+.title{font-size:24px;color:#d9534f;font-weight:700;margin-bottom:10px}
+.subtitle{font-size:16px;color:#6c757d;margin-bottom:20px;line-height:1.4}
+.feedback-msg{min-height:26px;color:#e05a47;font-weight:700;font-size:16px;margin-bottom:18px}
+.buttons-group{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center;min-height:55px}
+.btn{background:#f28482;color:#fff;border:none;padding:14px 24px;font-size:16px;font-weight:700;border-radius:50px;cursor:pointer;box-shadow:0 5px 15px rgba(242,132,130,.4);user-select:none;transition:transform .15s ease}
+.btn:active{transform:scale(.95)}
+.btn-green{background:#40c057;box-shadow:0 5px 15px rgba(64,192,87,.4);z-index:20}
+.btn-run{background:#fa5252;box-shadow:0 5px 15px rgba(250,82,82,.4);transition:left .12s ease,top .12s ease;z-index:30}
+.btn-maybe{background:#fd7e14;box-shadow:0 5px 15px rgba(253,126,20,.4);transition:left .12s ease,top .12s ease;z-index:30}
+.letter-text{font-size:16px;line-height:1.6;color:#495057;text-align:left;margin-top:15px;background:#fff8f3;padding:18px;border-radius:16px;border-left:4px solid #f28482}
+.letter-sign{text-align:right;font-weight:700;color:#d9534f;margin-top:14px;font-style:italic}
+.flower{position:fixed;top:-10vh;font-size:24px;animation:fall linear forwards;z-index:1;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="card note-card active" id="screen0" onclick="goToScreen('screen1')">
+<span class="icon-big">💐</span>
+<div class="title">Для любимой мамы</div>
+<div class="subtitle" style="margin-bottom:0">Нажми, чтобы открыть</div>
+</div>
+
+<div class="card" id="screen1">
+<span class="icon-big">🎂</span>
+<div class="title">Вопрос №1</div>
+<div class="subtitle">Когда я родился?</div>
+<div class="feedback-msg" id="msg1"></div>
+<div class="buttons-group">
+<button class="btn" onclick="checkDate(true)">25.08.2010</button>
+<button class="btn" onclick="checkDate(false)">14.09.2011</button>
+</div>
+</div>
+
+<div class="card" id="screen2">
+<span class="icon-big">❤️</span>
+<div class="title">Вопрос №2</div>
+<div class="subtitle">Насколько ты меня любишь?</div>
+<div class="feedback-msg" id="msg2"></div>
+<div class="buttons-group">
+<button class="btn btn-green" onclick="loveStrong()">Сильно</button>
+<button class="btn" onclick="loveWeak()">Не очень</button>
+</div>
+</div>
+
+<div class="card" id="screen2Reply">
+<span class="icon-big">🥰</span>
+<div class="title">Я тебя тоже очень сильно люблю!</div>
+<div class="subtitle">Остался последний и самый главный вопрос...</div>
+<button class="btn" onclick="goToScreen('screen3')">Дальше ✨</button>
+</div>
+
+<div class="card" id="screen3">
+<span class="icon-big">👦👦</span>
+<div class="title">Вопрос №3</div>
+<div class="subtitle">Мы с Мирошкой хорошие дети?</div>
+<div class="feedback-msg" id="msg3"></div>
+<div class="buttons-group">
+<button class="btn btn-green" onclick="finishQuiz()">Да!</button>
+<button class="btn btn-run" id="btnNo" onmouseover="runAway('btnNo')" ontouchstart="runAway('btnNo',event)" onclick="runAway('btnNo',event)">Нет</button>
+<button class="btn btn-maybe" id="btnMaybe" onmouseover="runAway('btnMaybe')" ontouchstart="runAway('btnMaybe',event)" onclick="runAway('btnMaybe',event)">Возможно</button>
+</div>
+</div>
+
+<div class="card" id="screen4">
+<div style="font-size:46px;margin-bottom:10px">🌷💖🌷</div>
+<div class="title">Самой лучшей маме на свете!</div>
+<div class="letter-text">
+Мамочка, мы с Мироном хотим сказать, как сильно мы тебя любим!<br><br>
+Спасибо тебе за твою бесконечную доброту, терпение, заботу и тепло, которыми ты согреваешь нас каждый день. Ты всегда поддерживаешь нас, веришь в нас и делаешь всё, чтобы мы были счастливы. Нам очень повезло, что именно ты — наша мама!<br><br>
+Мы тебя безумно ценим и очень-очень любим. Улыбайся чаще!
+<div class="letter-sign">Твои сыновья, Тихон и Мирон ❤️</div>
+</div>
+</div>
+
+<script>
+const teasePhrases=["Даже не пытайся! 😜","Мам, ну ты чего! 😂","Эта кнопка сломана 🙈","Не туда жмешь! ❤️","Не поймаешь! 🏃‍♂️","Жми на зеленую! 😉"];
+function goToScreen(id){
+document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function checkDate(ok){
+const m=document.getElementById('msg1');
+if(ok){m.innerText="";goToScreen('screen2')}else{m.innerText="Мам, ну ты чего! Вспоминай лучше 😄"}
+}
+function loveWeak(){document.getElementById('msg2').innerText="Неправильный вариант, попробуй еще раз! 🙈"}
+function loveStrong(){document.getElementById('msg2').innerText="";goToScreen('screen2Reply')}
+function runAway(id,e){
+if(e)e.preventDefault();
+const b=document.getElementById(id),m=document.getElementById('msg3');
+b.style.position='fixed';
+const x=Math.max(20,Math.floor(Math.random()*(window.innerWidth-b.offsetWidth-20)));
+const y=Math.max(20,Math.floor(Math.random()*(window.innerHeight-b.offsetHeight-20)));
+b.style.left=x+'px';b.style.top=y+'px';
+m.innerText=teasePhrases[Math.floor(Math.random()*teasePhrases.length)];
+}
+function finishQuiz(){
+document.getElementById('btnNo').style.display='none';
+document.getElementById('btnMaybe').style.display='none';
+goToScreen('screen4');
+setInterval(createFlower,150);
+}
+function createFlower(){
+const f=document.createElement('div');
+f.classList.add('flower');
+const em=['🌷','🌸','💐','❤️','✨'];
+f.innerText=em[Math.floor(Math.random()*em.length)];
+f.style.left=Math.random()*100+'vw';
+f.style.animationDuration=(Math.random()*2+2)+'s';
+f.style.fontSize=(Math.random()*20+16)+'px';
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),4000);
+}
+</script>
+</body>
+</html>
